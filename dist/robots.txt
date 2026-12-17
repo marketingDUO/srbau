@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.srbaugmbh.de/sitemap.xml

@@ -44,7 +44,7 @@ jobs:
           import tempfile
           from pathlib import Path
 
-          required = ['HETZNER_HOST', 'HETZNER_USER', 'HETZNER_TARGET', 'SSHPASS']
+          required = ['HETZNER_HOST', 'HETZNER_USER', 'SSHPASS']
           missing = [key for key in required if not os.environ.get(key, '').strip()]
           if missing:
               names = ['HETZNER_PASSWORD' if key == 'SSHPASS' else key for key in missing]
@@ -67,7 +67,7 @@ jobs:
                       capture_output=True, text=True,
                   )
 
-          target = os.environ['HETZNER_TARGET'].strip()
+          target = os.environ.get('HETZNER_TARGET', '').strip() or '.'
           probe = sftp(['cd ' + quote(target), 'ls -1'])
           if probe.returncode:
               raise SystemExit('SFTP-Zielverzeichnis nicht erreichbar.')

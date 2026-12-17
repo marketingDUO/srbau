@@ -33,7 +33,7 @@ jobs:
           HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
           HETZNER_PORT: ${{ secrets.HETZNER_PORT }}
-          HETZNER_TARGET: ${{ secrets.HETZNER_TARGET }}
+          HETZNER_TARGET: ${{ secrets.HETZNER_TARGET || secrets.HETZNER_PATH || secrets.HETZNER_REMOTE_DIR || secrets.HETZNER_TARGET_DIR }}
           SSHPASS: ${{ secrets.HETZNER_PASSWORD }}
         run: |
           set -euo pipefail
